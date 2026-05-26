@@ -244,6 +244,12 @@ if __name__ == "__main__":
         print(f"▶ {title} 시뮬레이션 가동 중...")
         sim = Simulator(passengers_list, scheduler_instance)
         sim.run()
+
+        print("\n===== 승객별 시뮬레이션 결과 =====")
+        print(f"{'ID':<5}{'CLS':<6}{'ARR':<6}{'SVC':<6}{'START':<8}{'COMP':<8}{'TAT':<6}")
+
+        for p in sorted(sim.completed, key=lambda x: x.pid):
+            print(f"{p.pid:<5}{p.cls:<6}{p.arrival:<6}{p.svc:<6}{p.start_time:<8}{p.comp_time:<8}{p.tat:<6}")
         
         # 각 결과 화면 표출 (창을 닫으면 다음 스케줄러 그래프가 팝업됩니다)
         draw_gantt_chart(sim.completed, title)
